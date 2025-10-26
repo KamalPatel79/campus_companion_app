@@ -25,7 +25,7 @@ android {
 
    defaultConfig {
     applicationId = "com.example.campus_companion_app"
-    minSdkVersion flutter.minSdkVersion   // ✅ set to 23 or higher (Firebase requires at least 23)
+    minSdkVersion 23   // ✅ set to 23 or higher (Firebase requires at least 23)
     targetSdk = 34
     versionCode = 1
     versionName = "1.0"

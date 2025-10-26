@@ -3,18 +3,26 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-/// Default [FirebaseOptions] for use with your Firebase apps.
+// ignore_for_file: type=lint
+
+/// Reads Firebase options from .env file.
 ///
-/// Example:
-/// ```dart
-/// import 'firebase_options.dart';
-/// // ...
-/// await Firebase.initializeApp(
-///   options: DefaultFirebaseOptions.currentPlatform,
-/// );
-/// ```
-class DefaultFirebaseOptions {
+/// This is a replacement for the auto-generated firebase_options.dart
+/// to keep API keys secure and out of version control.
+class EnvFirebaseOptions {
+  /// Helper function to get env variables or throw an error if not found.
+  static String _getEnv(String key) {
+    final value = dotenv.env[key];
+    if (value == null) {
+      throw Exception(
+        'Missing $key in .env file. Make sure .env is in project root and loaded in main().',
+      );
+    }
+    return value;
+  }
+
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
@@ -46,29 +54,29 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyD-YOrJQU95gg_7KamSeW8-PSi5YsbYOTE',
-    appId: '1:1088131172392:web:1a56dff9e5f3f099fa4d1d',
-    messagingSenderId: '1088131172392',
-    projectId: 'campus-companion-app-ce7b7',
-    authDomain: 'campus-companion-app-ce7b7.firebaseapp.com',
-    storageBucket: 'campus-companion-app-ce7b7.firebasestorage.app',
+  static FirebaseOptions get web => FirebaseOptions(
+    apiKey: _getEnv('WEB_API_KEY'),
+    appId: _getEnv('WEB_APP_ID'),
+    messagingSenderId: _getEnv('WEB_MESSAGING_SENDER_ID'),
+    projectId: _getEnv('WEB_PROJECT_ID'),
+    authDomain: _getEnv('WEB_AUTH_DOMAIN'),
+    storageBucket: _getEnv('WEB_STORAGE_BUCKET'),
   );
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAWbpsRjMWVgJjAJ-RSv5BMnnDwiX6_uxs',
-    appId: '1:1088131172392:android:dda6ae9d265ad042fa4d1d',
-    messagingSenderId: '1088131172392',
-    projectId: 'campus-companion-app-ce7b7',
-    storageBucket: 'campus-companion-app-ce7b7.firebasestorage.app',
+  static FirebaseOptions get android => FirebaseOptions(
+    apiKey: _getEnv('ANDROID_API_KEY'),
+    appId: _getEnv('ANDROID_APP_ID'),
+    messagingSenderId: _getEnv('ANDROID_MESSAGING_SENDER_ID'),
+    projectId: _getEnv('ANDROID_PROJECT_ID'),
+    storageBucket: _getEnv('ANDROID_STORAGE_BUCKET'),
   );
 
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyD-YOrJQU95gg_7KamSeW8-PSi5YsbYOTE',
-    appId: '1:1088131172392:web:764a20bcfde8637efa4d1d',
-    messagingSenderId: '1088131172392',
-    projectId: 'campus-companion-app-ce7b7',
-    authDomain: 'campus-companion-app-ce7b7.firebaseapp.com',
-    storageBucket: 'campus-companion-app-ce7b7.firebasestorage.app',
+  static FirebaseOptions get windows => FirebaseOptions(
+    apiKey: _getEnv('WINDOWS_API_KEY'),
+    appId: _getEnv('WINDOWS_APP_ID'),
+    messagingSenderId: _getEnv('WINDOWS_MESSAGING_SENDER_ID'),
+    projectId: _getEnv('WINDOWS_PROJECT_ID'),
+    authDomain: _getEnv('WINDOWS_AUTH_DOMAIN'),
+    storageBucket: _getEnv('WINDOWS_STORAGE_BUCKET'),
   );
 }
